@@ -1,0 +1,129 @@
+/* RESET MODERNIZADO */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+body {
+    display: flex;
+    flex-direction: column; /* 👈 Alinha o topo e o card em coluna, um embaixo do outro */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 100%);
+    color: #f8fafc;
+    padding: 2rem 0; /* Evita que o conteúdo cole nas bordas em telas pequenas */
+}
+
+/* CONTAINER ESTILO VIDRO (GLASSMORPHISM) */
+.container {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 3rem 2.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+/* TÍTULOS */
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #a855f7, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}h2 {
+    width: 100%;          /* 👈 Obriga o h2 a ocupar a largura inteira da tela */
+    text-align: center;   /* 👈 Centraliza o texto dentro dessa largura */
+    font-size: 1.2rem;
+    color: #94a3b8;
+    margin-bottom: 2rem;  /* Empurra o card de login para baixo */
+    font-weight: 400;
+}
+
+
+/* FORMULÁRIO */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* INPUTS NEON */
+input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    outline: none;
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+    background: #1e293b;
+}
+
+/* BOTÃO GLOW */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    transition: all 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* UTILITÁRIOS E ERROS */
+.hidden {
+    display: none;
+}
+
+/* Mensagem de erro estilizada para o ambiente escuro */
+#login-message, #secret-message {
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    display: none; /* O JS muda para 'block' ou insere texto quando necessário */
+}
+
+/* Se o elemento contiver texto, nós o exibimos (ajuste fino para o seu JS) */
+#login-message:not(:empty) {
+    display: block;
+}
